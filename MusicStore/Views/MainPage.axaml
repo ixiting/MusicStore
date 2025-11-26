@@ -1,0 +1,52 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:MusicStore.ViewModels"
+             xmlns:views="clr-namespace:MusicStore.Views"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="MusicStore.Views.MainPage"
+             x:DataType="vm:MainViewModel">
+  <Grid Margin="40">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="0 0 0 16">
+      <ItemsControl ItemsSource="{Binding Albums}">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel />
+          </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <views:AlbumView Margin="0 0 20 20" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <TextBlock Grid.Row="0" Text="No album bought yet. Use the button below to buy your first album."
+               IsVisible="{Binding Albums.Count, Converter={StaticResource CountToVisibilityConverter}}"
+               TextWrapping="Wrap" 
+               VerticalAlignment="Center"
+               TextAlignment="Center"/>
+
+    <Button Grid.Row="1"
+            HorizontalContentAlignment="Center"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Click="OnAddAlbumClick"
+            Padding="14,8"
+            Margin="0,12,0,0"
+            Background="#FF444444"
+            Foreground="White"
+            FontWeight="SemiBold"
+            Width="160">
+      Add album
+    </Button>
+  </Grid>
+</UserControl>

@@ -1,0 +1,74 @@
+# Build results
+bin/
+obj/
+*.dll
+*.exe
+*.o
+*.so
+*.dylib
+
+# Visual Studio
+.vs/
+.vscode/
+*.csproj.user
+*.suo
+*.sln.iml
+*.DotSettings.user
+
+# Rider
+.idea/
+*.sln.iml
+.rider/
+
+# Build folders
+Debug/
+Release/
+x64/
+x86/
+
+# NuGet
+packages/
+*.nupkg
+.nuget/
+
+# Node
+node_modules/
+
+# Build artifacts
+dist/
+build/
+
+# System files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Local environment files
+.env
+.env.local
+
+# Cache
+.cache/
+Cache/
+*.json.cache
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+*~
+
+# Runtime config files
+*.runtimeconfig.json
+*.deps.json
